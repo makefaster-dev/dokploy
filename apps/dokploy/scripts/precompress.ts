@@ -28,7 +28,8 @@ const compressFile = async (file: string) => {
 	const [br, gz] = await Promise.all([
 		brotli(source, {
 			params: {
-				[zlib.constants.BROTLI_PARAM_QUALITY]: zlib.constants.BROTLI_MAX_QUALITY,
+				[zlib.constants.BROTLI_PARAM_QUALITY]:
+					zlib.constants.BROTLI_MAX_QUALITY,
 				[zlib.constants.BROTLI_PARAM_MODE]: zlib.constants.BROTLI_MODE_TEXT,
 				[zlib.constants.BROTLI_PARAM_SIZE_HINT]: source.length,
 			},

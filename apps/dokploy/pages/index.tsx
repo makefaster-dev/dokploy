@@ -537,6 +537,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
 	const webServerSettings = await getWebServerSettings();
 
+	// The signed-out sign-in page is safe to reuse briefly: keying the cache on
+	// the cookie header means a session change always bypasses the cached copy.
+	context.res.setHeader("Cache-Control", "private, max-age=60");
+	context.res.setHeader("Vary", "Cookie");
+
 	return {
 		props: {
 			hasAdmin,
